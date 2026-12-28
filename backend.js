@@ -20,6 +20,8 @@ window.BOARD = {
   setView: v => { const h = `#k=${key}&v=${v}`; if (key && location.hash !== h) location.hash = h },
 };
 
+addEventListener('hashchange', () => { const k = params().get('k'); if (valid(k) && k !== key) location.reload() });
+
 let fb;
 const connect = () => fb ||= (async () => {
   const [a, f] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js')]);
