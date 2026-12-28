@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // BOARD_KEY は共有リンクの鍵。本物の値はFirebaseコンソールにだけ書き、ここには書かない。
+    match /boards/BOARD_KEY/{col}/{id} {
+      allow read, write: if true;
+    }
+  }
+}
